@@ -1,0 +1,7 @@
+build/out/
+scratch/
+deploy/stations/
+tools/deps/
+*.log
+*.ppm
+*.tgz
