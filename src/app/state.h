@@ -26,7 +26,7 @@ static inline int fr_vol_shown(int v)
  *   下屏 = 只负责「我想听什么」，三个 tab 的列表。
  * 输入只走按键（平台不提供触摸）。
  *
- * 数据只有一套：<data>/stations 下的 *.json（见 FORMAT-电台表.md）。
+ * 数据只有一套：<data>/stations 下的 *.json（格式见 README「Stations」一节）。
  * 没有「内置库 / 用户库」两套，uc_ok = 0 就是「没有电台表」，
  * 此时「电台」tab 显示空态提示，不退化到别的东西上。 */
 

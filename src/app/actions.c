@@ -169,7 +169,7 @@ static void set_now(fr_state *s, const char *name, const char *url, const char *
     snprintf(s->saved.last_url, sizeof s->saved.last_url, "%s", s->now_url);
 }
 
-/* 连按 A 的节流（设计 §9）：300 ms 内只记最后一次。
+/* 连按 A 的节流：300 ms 内只记最后一次。
  * 不节流的话一次 10 次/秒的连按会把 mpv 灌成一串 loadfile，表现是卡顿甚至叠音。 */
 static int64_t g_last_commit;
 static int     g_pending;

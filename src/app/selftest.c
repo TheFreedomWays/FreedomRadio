@@ -684,7 +684,7 @@ int fr_stations_dump(void)
     fr_usercat u;
     if (uc_load(dir, &u) != 0) {
         printf("[stations] %s 下没有可读的 *.json\n", dir);
-        printf("[stations] 放一个进去再跑：格式见 FORMAT-电台表.md\n");
+        printf("[stations] 放一个进去再跑：格式见 README「Stations」一节\n");
         uc_free(&u);
         return 1;
     }
