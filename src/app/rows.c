@@ -122,8 +122,8 @@ static void list_crumb(const fr_state *s, char *buf, int cap)
         nd = n->parent;
     }
 
-    /* 尾巴那个「N 台」必须是**当前所在组**的台数，不是全库台数。
-     * 曾经写成 root->count，进到「国家台」还显示 38335 台，跟右边的「10 项」打架。 */
+    /* 尾巴那个「N 台」必须是**当前所在组**的台数，不是全库台数：
+     * 取全库计数会让子组里显示的总台数和右边的「N 项」对不上。 */
     const fr_uc_node *cur = uc_node(&s->uc, s->my_node);
     if (!cur)
         cur = uc_node(&s->uc, UC_ROOT);

@@ -407,8 +407,8 @@ static void draw_top(fr_state *s, fr_canvas *c)
     int tmin = 0;
     int64_t tdl = 0;
     const char *tpre = "";
-    /* 两种定时都写主色：它们都是「到点会动手」的提醒，退出原来用 C_FG_DIM，
-     * 在苔原上 3.9:1 基本看不见，跟关机一个亮一个淡还会让人以为是两种不同等级的事。
+    /* 两种定时都写主色：它们都是「到点会动手」的提醒。用暗色的话在苔原主题上
+     * 对比度不足、基本看不见，跟关机一个亮一个淡会让人以为是两种不同等级的事。
      * 真正要分的是「关机」和「退出」这两个词，已经写在 tpre 里。 */
     uint32_t tcol = C_ACCENT;
     if (s->power_min > 0 && s->power_deadline > 0) {
@@ -578,7 +578,7 @@ static void draw_list(fr_state *s, fr_canvas *c)
         } else if (r[i].url) {
             if (playing) {
                 /* 跟场台的状态标记与上屏底行同一套词：▶ 播放 / … 连接 / 暂停 / × 失败。
-                 * 失败时原来还画 ▶，看着像还在播，所以换成 ×。
+                 * 失败用 ×，画 ▶ 会看着像还在播。
                  * 暂停改自绘两个竖条——字体的 "II" 会被读成罗马数字 2。 */
                 fr_au_state pst = s->demo ? FR_AU_PLAYING : au_state();
                 if (s->paused)
@@ -612,9 +612,8 @@ static void draw_list(fr_state *s, fr_canvas *c)
                     ink_y(y, L.row_h, TH.f_small), rw + P(16), right,
                     TH.f_small, sel ? C_ON_ACCENT : C_FG);
 
-        /* 组行不加任何符号：右列本来就有「N 台」，
-         * 底部提示也会随选中项变成「A 进入」。试过两种装饰都被否掉了——
-         * 空心方框像缺字豆腐块、名字后面挂「/」像文件路径，不如不加。 */
+        /* 组行不加任何符号：右列本来就有「N 台」，底部提示也会随选中项变成「A 进入」。
+         * 不再加空心方框或斜杠装饰：方框像缺字豆腐块，斜杠像文件路径。 */
         int tx = P(16);
         int namew = c->w - tx - rw - P(8);
         /* 已收藏的台：名字后面挂一个星号。右列放的是播放态，塞不下，挂在名字尾部。

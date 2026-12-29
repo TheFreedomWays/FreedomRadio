@@ -210,10 +210,8 @@ int au_init(int vol)
     /* 换台声与电台是排在一个队列里播的（见 au_tune）：打开预取，mpv 放调台声的
      * 同时就把下一条电台连上，本地台的连接时间藏进那一两百毫秒。 */
     A.opt(A.h, "prefetch-playlist", "yes");
-    /* 关于 HLS 起播慢（实测结论，不要再去试同一批参数）：
-     * 同一个 .m3u8，国内 CNR 是 0.2–0.5 s 出声，跨境 CDN 要 6.5–9.5 s，
-     * 慢在拉第一段 .ts 分片，不在我们这边。hls-bitrate=min 试过，只快 0–1 s，
-     * 在抖动范围内，已回退。真正的对策是按协议分开等待上限（见 deadline_for）。 */
+    /* HLS 起播偏慢：同一个 .m3u8，国内台 0.2–0.5 s 出声，跨境 CDN 要 6.5–9.5 s，
+     * 慢在拉第一段 .ts 分片，不在我们这边。对策是按协议分开等待上限（见 deadline_for）。 */
     if (A.init(A.h) != 0) {
         fr_logf("audio: mpv_initialize 失败");
         return -1;
@@ -301,8 +299,8 @@ static void start_stream(void)
 /* 同一台原地重发（首连超时、播放中断流两条路共用）。
  * 不走 au_play：那会重置「这一台等多久」的起点、清掉重试额度，等于让它偷偷多试一次。
  * why 只进日志。返回 1 = loadfile 已下发（状态已回到 CONNECTING），0 = 下发失败（状态未动）。
- * **必须在事件循环外面调**：在 END_FILE 处理里重入 mpv 会踩「刚 loadfile 就收到
- * END_FILE(EOF)」的假结束（换台声那段注释里踩过）。 */
+ * **必须在事件循环外面调**：在 END_FILE 处理里重入 mpv 会遇到「刚 loadfile 就收到
+ * END_FILE(EOF)」的假结束。 */
 static int reload_stream(const char *why)
 {
     if (!A.h || !A.url[0])
@@ -327,8 +325,8 @@ void au_play(const char *url)   /* 不响换台声：开机自动播、暂停恢
     if (!A.h || !url || !*url)
         return;
     /* 源就是 A.url 本身时不能拷回自己：重叠的 snprintf 是未定义行为，
-     * 实测被清成空串，接着 start_stream 提前返回、
-     * 状态停在「连接中」，表现是「连不上之后再按 A 一点反应都没有」。 */
+     * 会把缓冲清成空串，接着 start_stream 提前返回，
+     * 状态停在「连接中」，表现为连不上之后再按 A 没有反应。 */
     if (url != A.url)
         snprintf(A.url, sizeof A.url, "%s", url);
     reset_state(FR_AU_CONNECTING);
@@ -469,7 +467,7 @@ void au_set_volume(int vol)
 }
 
 /* 节目名：先读流里的 ICY 元数据，拿不到才退回 media-title。
- * 不能只读 media-title：流没有元数据时 mpv 会拿文件名顶上（实测起播读到的大半是
+ * 不能只读 media-title：流没有元数据时 mpv 会拿文件名顶上（多是
  * index.m3u8 / stream / icecast.audio 这类），而 StreamTitle 到了之后是更新在
  * metadata 里，media-title 不一定跟着变。
  * 三个键名都试：ffmpeg 用 StreamTitle，个别实现写 icy-title / TITLE。
@@ -718,7 +716,7 @@ const char *au_reason(void){ return A.reason; }
 int au_reason_kind(void){ return (int)A.rsn; }
 /* 只在「真在播、且卡住超过 0.8 s」时算缓冲：暂停和连接中各有自己的词，别混。
  * 0.8 s 是滤抖动的：直播流正常换分片也会有零点几秒的 paused-for-cache，
- * 每次都改口会让状态词一闪一闪，反而更吵。实测 969 卡死时这一档立刻成立。 */
+ * 每次都改口会让状态词一闪一闪，反而更吵。 */
 int au_buffering(void)
 {
     return A.st == FR_AU_PLAYING && A.cache_stall && now_ms() - A.cache_ms >= 800;

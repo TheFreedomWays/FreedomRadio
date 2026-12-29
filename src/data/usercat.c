@@ -128,7 +128,7 @@ unsigned char fr_codec_from_name(const char *s) { return codec_of(s); }
  *
  * 注意别直接 snprintf 进 49 字节的格子再 cut8：snprintf 按字节硬截，
  * 会把一个汉字切成两半（strlen 正好等于 48，cut8 判 n <= cap 就不动手了），
- * 存进去就是非法 UTF-8 —— 随机对拍抓到的真 bug。
+ * 存进去就是非法 UTF-8。
  * 一律先拼到临时缓冲，按 UTF-8 边界截断，再整段拷回去。 */
 static void push_seg(char segs[][FR_UC_SEG], int *nseg, const char *raw)
 {
@@ -330,7 +330,7 @@ static void finalize(fr_usercat *u)
 }
 
 /* 每层显示序列一次算好：子组按 minseq、直属台按 seq（链上天然递增）归并。
- * 不预计算的话 uc_entry 是 O(k·n)，2 万台的一层每帧都要重排，滚动必卡。 */
+ * 不预计算的话 uc_entry 是 O(k·n)，大目录的一层每帧都要重排，滚动必卡。 */
 static const fr_usercat *g_uc;
 
 static int cmp_minseq(const void *a, const void *b)
@@ -465,9 +465,7 @@ static void read_group(fr_js *j, char segs[][FR_UC_SEG], int *nseg)
         int n;
         if (fr_js_str(j, &s, &n) == 0) {
             /* group 写成字符串时可能很长：5 段 × 48 字节再加分隔符，200 字节量级很正常。
-             * 曾经用 char tmp[192] 兜着 —— 超过 191 字节就把尾段砍掉，
-             * 随机对拍抓到过：`…／Lo-Fi Chillout／Groove Salad` 变成 `Groov`。
-             * 小串走栈，大串按 n 现分配，不设第二个人为上限。 */
+             * 小串走栈缓冲，大串按实际长度现分配，不设第二个人为上限，避免长组名被尾段截断。 */
             char sbuf[FR_UC_SEG * 4];
             char *tmp = sbuf;
             if (n + 1 > (int)sizeof sbuf) {

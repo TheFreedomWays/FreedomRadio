@@ -81,7 +81,7 @@ URL of 8192. To try your own list, drop a `.json` in `data/stations` and reopen 
 is replaced when a new version is installed, so keep your own copy elsewhere if you want it to survive an update.
 
 The release ships 570 addresses in seven files; every one of them traces to a broadcaster (see NOTICE.md).
-A list of 40000 stations reads in about 190 ms on the handheld, which is the size the limits above are
+A large list reads in well under a second on the handheld, which is the size the limits above are
 aimed at.
 
 ```json
@@ -214,7 +214,7 @@ BananaOS 0.8.1 或更新，两台机器都行。只链 libc、libdl、libm，fre
 装新版本会把这个目录整个换掉，想留着自己那份请另存一份。
 
 发布包随带 570 台，分七个文件；每一台都能追到广播机构（见 NOTICE.md）。
-4 万台的台单在机器上读约 190 ms，上面那些上限就是按这个量级定的。
+大容量台单在机器上读取仍在百毫秒级，上面那些上限就是按这个量级定的。
 
 ```json
 {
