@@ -80,7 +80,7 @@ fifth with `·`), 64 files, 60000 stations, 4096 groups, a group name of 48 byte
 URL of 8192. To try your own list, drop a `.json` in `data/stations` and reopen the app. A list you put there
 is replaced when a new version is installed, so keep your own copy elsewhere if you want it to survive an update.
 
-The release ships 581 addresses in seven files; every one of them traces to a broadcaster (see NOTICE.md).
+The release ships 570 addresses in seven files; every one of them traces to a broadcaster (see NOTICE.md).
 A list of 40000 stations reads in about 190 ms on the handheld, which is the size the limits above are
 aimed at.
 
@@ -213,7 +213,7 @@ BananaOS 0.8.1 或更新，两台机器都行。只链 libc、libdl、libm，fre
 64 个文件、6 万台、4096 组，组名 48 字节、台名 256、链接 8192。想试自己的台单，丢一个 `.json` 进 `data/stations` 再进一次 app。
 装新版本会把这个目录整个换掉，想留着自己那份请另存一份。
 
-发布包随带 581 台，分七个文件；每一台都能追到广播机构（见 NOTICE.md）。
+发布包随带 570 台，分七个文件；每一台都能追到广播机构（见 NOTICE.md）。
 4 万台的台单在机器上读约 190 ms，上面那些上限就是按这个量级定的。
 
 ```json
