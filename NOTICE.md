@@ -28,7 +28,7 @@ Four more kinds of entry are left out as well, because they are the ones a compl
   server, and the stream behind it is not something a catalogue can vouch for. A domain that carries
   several stations belongs to a broadcaster or a hosting platform, and stays.
 
-What is left is **581 addresses**: every one of them can be traced to a broadcaster, either because the
+What is left is **570 addresses**: every one of them can be traced to a broadcaster, either because the
 stream sits on the broadcaster's own site or CDN or because the entry names a public broadcaster. Everything
 else was taken out, including the thousands of small private stations a community database lists: they may
 well play, but a catalogue can vouch for none of them, and that is the whole point of this file.
