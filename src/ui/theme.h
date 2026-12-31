@@ -24,7 +24,7 @@ extern uint32_t C_ON_ACCENT; /* 主色上的字 */
 extern uint32_t C_LINE;      /* 分隔线 */
 
 extern const char *theme_palette_name(void);
-/* 1 = 橄榄（默认）  2 = 示波  3 = 深海 */
+/* 1 = 苔原（默认）  2 = 夜视  3 = 深海  4 = 石墨 */
 int  theme_palette(int id);
 /* 读 FR_THEME 环境变量或 <data>/theme.txt，返回生效的编号 */
 int  theme_palette_auto(const char *data_dir);
