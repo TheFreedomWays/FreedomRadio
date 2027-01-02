@@ -17,13 +17,15 @@ fi
 export FREEDOM_RADIO_HOME="$SELF_DIR"
 mkdir -p "$SELF_DIR/data/stations"
 
-# 播放器：运行时 dlopen 系统自带的 libmpv（只读分区，随 bilinana/qmunana 一起发）。
+# 播放器：运行时 dlopen 邻 App 自带的 libmpv（本 app 不打包解码器）。
 # libmpv 的依赖（libav*、libass、libplacebo、librockchip_mpp）散在同级 lib/mpv、
 # lib/ass、lib/stubs 三个目录里，必须用 LD_LIBRARY_PATH 指到，否则
 # dlopen 会以 "libass.so.9: cannot open shared object file" 失败。
-# bilinana 的 launch.sh 用的也是这套目录结构。
+# 0.8.3 起媒体 App 落在可写分区 /data/store/apps/；旧固件在只读根
+# /usr/share/banana/media/，两套位置都探测，新位置优先。
 MPVROOT=""
-for d in /usr/share/banana/media/bilinana /usr/share/banana/media/qmunana; do
+for d in /data/store/apps/bilinana /data/store/apps/qmunana \
+         /usr/share/banana/media/bilinana /usr/share/banana/media/qmunana; do
     if [ -f "$d/lib/mpv/libmpv.so.2" ]; then
         MPVROOT="$d"
         break

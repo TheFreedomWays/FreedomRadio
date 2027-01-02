@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 2027-01-02
+
+- Compatibility with BananaOS 0.8.3: the bundled media apps moved from the read-only root
+  `/usr/share/banana/media/` to the writable `/data/store/apps/`. The launcher and the
+  runtime loader now look for `libmpv` in both locations, preferring the new one, so audio
+  works again after the 0.8.3 upgrade.
+
 ## 1.0.0 — 2026-12-27
 
 First release.

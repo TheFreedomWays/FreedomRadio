@@ -1,8 +1,9 @@
 #ifndef FR_AUDIO_H
 #define FR_AUDIO_H
 
-/* 播放层：运行时 dlopen 系统自带的 libmpv（ROM 里 /usr/share/banana/media/<app>/lib/mpv 下面
- * 一整套 libmpv + libav*，只读分区，稳定存在），因此：
+/* 播放层：运行时 dlopen 邻 App（bilinana/qmunana）自带的 libmpv，一整套 libmpv +
+ * libav* 随其分发（0.8.3 在 /data/store/apps/<app>/lib/mpv，旧固件在只读根
+ * /usr/share/banana/media/<app>/lib/mpv），因此：
  *   · 不打包 ffmpeg / mpv，不链任何多媒体库（编译期只依赖 libdl）；
  *   · 编解码、HTTP、缓冲、重连全交给 mpv，我们只管状态机。
  * 找不到 libmpv 时不是崩，而是进 FAILED 并给一句「解码器缺失」。 */

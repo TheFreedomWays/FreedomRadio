@@ -145,6 +145,8 @@ static int64_t retry_deadline_for(const char *url)
 static int load_syms(void)
 {
     static const char *names[] = { "libmpv.so.2", "libmpv.so.1", "libmpv.so",
+                                   "/data/store/apps/bilinana/lib/mpv/libmpv.so.2",
+                                   "/data/store/apps/qmunana/lib/mpv/libmpv.so.2",
                                    "/usr/share/banana/media/bilinana/lib/mpv/libmpv.so.2",
                                    "/usr/share/banana/media/qmunana/lib/mpv/libmpv.so.2" };
     /* RTLD_LAZY 是必须的：ROM 里的 libmpv 链了 libpulse（PULSE_0），而系统只有

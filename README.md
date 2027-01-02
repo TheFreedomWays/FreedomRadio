@@ -127,7 +127,7 @@ cc -std=c11 -O2 -Isrc -o store-test src/data/store.c src/data/json.c tools/test-
 
 `tools/ci-test.sh` runs exactly that, so a CI can call the script instead of repeating the command.
 
-Building the `v1.0.0` tag with those two steps gives the 137,744-byte binary that ships in the release,
+Building the `v1.0.1` tag with those two steps gives the 138,032-byte binary that ships in the release,
 byte for byte; the release copy only has its debug sections dropped, the code itself is untouched.
 
 ## When a station does not play
@@ -258,7 +258,7 @@ cc -std=c11 -O2 -Isrc -o store-test src/data/store.c src/data/json.c tools/test-
 
 `tools/ci-test.sh` 就是这条命令，CI 直接调脚本即可，不必另抄一遍。
 
-用上面两步编译 `v1.0.0` 这个 tag，得到的就是发布包里那 137,744 字节的二进制，逐字节相同；
+用上面两步编译 `v1.0.1` 这个 tag，得到的就是发布包里那 138,032 字节的二进制，逐字节相同；
 发布件只是把调试段去掉了，代码本身没动。
 
 ## 放不出声的时候
